@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MTY Donghua Premium</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ICON -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-circle"></div>
+    <h2>MTy Donghua</h2>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <div class="container nav-container">
+
+      <div class="logo">
+        MY<span>Donghua</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#trending">Trending</a>
+        <a href="#popular">Popular</a>
+        <a href="#top10">Top 10</a>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari anime..."
+        >
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="heroBanner">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+      <span class="badge">
+        🔥 #1 Trending Anime
+      </span>
+
+      <h1 id="bannerTitle">
+        Loading...
+      </h1>
+
+      <p class="desc" id="bannerDesc">
+        Loading...
+      </p>
+
+      <div class="hero-buttons">
+
+        <button
+          class="btn btn-primary"
+          id="watchHeroBtn"
+        >
+          ▶ Watch Now
+        </button>
+
+        <button
+          class="btn btn-outline"
+          id="favoriteHeroBtn"
+        >
+          + My List
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="container">
+
+      <!-- TRENDING -->
+      <section
+        class="trending-section"
+        id="trending"
+      >
+
+        <div class="section-header">
+          <h2>🔥 Trending Anime</h2>
+        </div>
+
+        <div
+          class="trending-slider"
+          id="trendingSlider"
+        ></div>
+
+      </section>
+
+     
+
+      <!-- POPULAR -->
+      <section id="popular">
+
+        <div class="section-header">
+          <h2>⭐ Popular Anime</h2>
+        </div>
+
+        <div
+          class="anime-grid"
+          id="animeGrid"
+        ></div>
+
+      </section>
+
+      <!-- TOP 10 -->
+      <section
+        class="top10-section"
+        id="top10"
+      >
+
+        <div class="section-header">
+          <h2>🏆 Top 10 Anime</h2>
+        </div>
+
+        <div
+          class="top10-list"
+          id="top10List"
+        ></div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- FLOAT SEARCH -->
+  <button
+    class="floating-search"
+    id="floatingSearch"
+  >
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+
+  <!-- MODAL -->
+  <div class="modal" id="animeModal">
+
+    <div
+      class="modal-overlay"
+      onclick="closeModal()"
+    ></div>
+
+    <div class="modal-body">
+
+      <button
+        class="modal-close"
+        onclick="closeModal()"
+      >
+        ×
+      </button>
+
+      <div class="modal-scroll-area">
+
+        <div class="modal-layout">
+
+          <div class="modal-poster">
+            <img id="modalImage" src="">
+          </div>
+
+          <div class="modal-info">
+
+            <h2 id="modalTitle"></h2>
+
+            <div class="meta-data">
+
+              <span id="modalScore"></span>
+
+              <span id="modalYear"></span>
+
+            </div>
+
+            <p
+              class="synopsis"
+              id="modalSynopsis"
+            ></p>
+
+            <!-- VIDEO -->
+            <div class="video-container">
+
+              <iframe
+                id="animeVideo"
+                src=""
+                allowfullscreen
+              ></iframe>
+
+            </div>
+
+            <!-- SERVER -->
+            <div class="server-list">
+
+              <button class="server-btn active">
+                Server 1
+              </button>
+
+              <button class="server-btn">
+                Server 2
+              </button>
+
+              <button class="server-btn">
+                Server 3
+              </button>
+
+            </div>
+
+            <h3>Episode List</h3>
+
+            <div
+              class="episode-grid"
+              id="episodeList"
+            ></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav">
+
+    <a href="#" class="mobile-item active">
+      <i class="fa-solid fa-house"></i>
+      <small>Home</small>
+    </a>
+
+    <a href="#trending" class="mobile-item">
+      <i class="fa-solid fa-fire"></i>
+      <small>Trending</small>
+    </a>
+
+    <a href="#popular" class="mobile-item">
+      <i class="fa-solid fa-film"></i>
+      <small>Anime</small>
+    </a>
+
+    <a href="#top10" class="mobile-item">
+      <i class="fa-solid fa-trophy"></i>
+      <small>Top</small>
+    </a>
+
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    Added To Favorite
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
